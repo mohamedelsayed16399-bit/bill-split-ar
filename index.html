@@ -53,7 +53,7 @@ function R(){
   D.p.forEach((n,i)=>{const b=document.createElement('button');b.className='ch'+(it.w.includes(i)?' on':'');b.textContent=n;b.onclick=()=>{it.w=it.w.includes(i)?it.w.filter(x=>x!=i):[...it.w,i];sv();R()};ch.appendChild(b)});$('il').appendChild(d)});
  const sub=D.p.map(()=>0);let unassigned=0,total=0;D.i.forEach(it=>{total+=it.p;if(!it.w.length)unassigned+=it.p;else it.w.forEach(i=>sub[i]+=it.p/it.w.length)});
  const mult=1+(D.tx+D.sv)/100,assigned=total-unassigned,tipEach=D.p.length?D.tp/D.p.length:0;
- let h='';D.p.forEach((n,i)=>{h+=`<div class="pp"><span>${esc(n)}</span><b>${f(sub[i]*mult+tipEach)}</b></div>`});
+ let h='';D.p.forEach((n,i)=>{const amt=sub[i]*mult+tipEach;const wa=amt>0?` <a href="https://wa.me/?text=${encodeURIComponent("أهلاً "+n+"، نصيبك من الحساب "+f(amt)+" جنيه. ابعتها وخلاص 😄")}" target="_blank" rel="noopener" style="color:#4ade80;text-decoration:none;font-size:14px">💬 فكّره</a>`:"";h+=`<div class="pp"><span>${esc(n)}${wa}</span><b>${f(amt)}</b></div>`});
  if(!D.p.length)h='<div style="opacity:.7">أضف الأشخاص والأصناف أولاً</div>';
  h+=`<div class="tot"><span>مجموع الأصناف</span><span>${f(total)}</span></div><div class="tot"><span>ضريبة وخدمة</span><span>${f(total*(D.tx+D.sv)/100)}</span></div><div class="tot"><span>إكرامية</span><span>${f(D.tp)}</span></div><div class="tot big"><span>الإجمالي</span><span>${f(total*mult+D.tp)}</span></div>`;
  if(unassigned>0)h+=`<div class="tot" style="color:#fca5a5"><span>أصناف بدون أشخاص</span><span>${f(unassigned)}</span></div>`;
