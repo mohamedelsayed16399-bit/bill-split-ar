@@ -44,8 +44,15 @@ input{flex:1;min-width:0;padding:11px;border-radius:10px;border:0;background:#0b
 <script>
 const $=i=>document.getElementById(i),f=n=>(Math.round(n*100)/100).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-let D=JSON.parse(localStorage.getItem('split8')||'null')||{p:[],i:[],tx:14,sv:12,tp:0};
-const sv=()=>{D.tx=+$('tx').value||0;D.sv=+$('sv').value||0;D.tp=+$('tp').value||0;localStorage.setItem('split8',JSON.stringify(D))};
+let D={p:[],i:[],tx:14,sv:12,tp:0};
+try{const s=JSON.parse(localStorage.getItem('split8')||'null');
+ if(s&&typeof s==='object'&&!Array.isArray(s)){
+  if(Array.isArray(s.p))D.p=s.p.filter(x=>typeof x==='string');
+  if(Array.isArray(s.i))D.i=s.i.filter(x=>x&&typeof x.n==='string'&&typeof x.p==='number'&&isFinite(x.p)&&x.p>0&&Array.isArray(x.w)).map(x=>({n:x.n,p:x.p,w:x.w.filter(w=>Number.isInteger(w)&&w>=0&&w<D.p.length)}));
+  ['tx','sv','tp'].forEach(k=>{if(typeof s[k]==='number'&&isFinite(s[k]))D[k]=s[k]});
+ }
+}catch(e){try{localStorage.removeItem('split8')}catch(_){}}
+const sv=()=>{D.tx=+$('tx').value||0;D.sv=+$('sv').value||0;D.tp=+$('tp').value||0;try{localStorage.setItem('split8',JSON.stringify(D))}catch(e){}};
 function R(){
  $('pl').innerHTML='';D.p.forEach((n,i)=>{const b=document.createElement('button');b.className='ch';b.textContent=n+' ✕';b.onclick=()=>{D.p.splice(i,1);D.i.forEach(it=>{it.w=it.w.filter(x=>x!=i).map(x=>x>i?x-1:x)});sv();R()};$('pl').appendChild(b)});
  $('il').innerHTML='';D.i.forEach((it,k)=>{const d=document.createElement('div');d.className='it';d.innerHTML='<div class="top"><span></span><button class="x">🗑</button></div><div class="chips"></div>';d.querySelector('span').textContent=it.n+' · '+f(it.p);d.querySelector('.x').onclick=()=>{D.i.splice(k,1);sv();R()};
