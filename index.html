@@ -36,6 +36,11 @@ button,[role="button"]{min-height:44px;min-width:44px}input,select{min-height:44
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<style>/* ui-fix 2026-12-12: تنسيق أزرار التثبيت والنسخ الاحتياطي (كانت شكلها خام من المتصفح) */
+#pwa-install-btn{display:block;flex:0 0 auto;align-self:center;width:auto;max-width:320px;margin:18px auto 84px;padding:11px 20px;border:0;border-radius:999px;background:#111827;color:#fff;font-family:inherit;font-size:14px;font-weight:700;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+#pwa-install-help{display:block;max-width:340px;margin:10px auto 84px;padding:12px 14px;border-radius:12px;background:#fff;color:#111827;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.7}
+button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+</style>
 </head><body>
 <h1>🧾 قسّم الحساب</h1>
 <h2>الأشخاص</h2><div class="card"><div class="row"><input id="pn" placeholder="اسم الشخص"><button class="btn" id="pa">إضافة</button></div><div class="chips" id="pl"></div></div>
