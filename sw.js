@@ -1,5 +1,5 @@
 // service worker لـbill-split-ar — التحديثات توصل للمستخدم على طول، والأوفلاين كامل (الصفحة + الأيقونات)
-const CACHE = 'bill-split-ar-v8';
+const CACHE = 'bill-split-ar-v8-c98ff6cf';
 const PREFIX = 'bill-split-ar-';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './install.js'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
